@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Blind-Curve Collision Prevention System Using Ultrasonic Sensors, ESP32 and a Decision Tree</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 18mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      color: #111;
+      background: #fff;
+      margin: 0 auto;
+      max-width: 820px;
+      padding: 24px 28px;
+      font-size: 10.5pt;
+      line-height: 1.42;
+    }
+
+    .paper-header {
+      text-align: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #d4d4d8;
+      padding-bottom: 12px;
+    }
+
+    .paper-title {
+      font-size: 17pt;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 10px 0;
+    }
+
+    .authors-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      font-size: 9.5pt;
+      margin-bottom: 8px;
+    }
+
+    .author-box {
+      line-height: 1.3;
+    }
+
+    .affiliation {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #333;
+      margin: 2px 0;
+    }
+
+    .columns {
+      column-count: 2;
+      column-gap: 18px;
+      text-align: justify;
+    }
+
+    .abstract-block,
+    .keywords-block {
+      margin-bottom: 9px;
+      font-size: 9.5pt;
+    }
+
+    .lead-label {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 12px 0 6px 0;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 9px 0 4px 0;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 7px 0;
+      text-indent: 1.2em;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    ul.clean-list {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 3px;
+    }
+
+    .eq {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0;
+      padding: 0 6px;
+      font-family: "Times New Roman", Georgia, serif;
+      break-inside: avoid;
+    }
+
+    .eq-formula {
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    .eq-num {
+      font-style: normal;
+      font-size: 9.5pt;
+    }
+
+    figure {
+      margin: 10px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    figcaption {
+      font-size: 9pt;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      text-align: center;
+      font-size: 9pt;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+    }
+
+    th,
+    td {
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      padding: 3px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    .refs {
+      font-size: 8.6pt;
+      text-align: left;
+    }
+
+    .refs ol {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+
+    .refs li {
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <h1 class="paper-title">Smart Blind-Curve Collision Prevention System Using Ultrasonic Sensors, ESP32 and a Decision Tree</h1>
+    <div class="authors-row">
+      <div class="author-box"><strong>Chiranthana C.</strong><br />USN: 1SJ24EC031</div>
+      <div class="author-box"><strong>Dhanya Reddy</strong><br />USN: 1SJ24EC040</div>
+      <div class="author-box"><strong>DivyaShree V.</strong><br />USN: 1SJ24EC043</div>
+      <div class="author-box"><strong>Aliya Tabassum</strong><br />USN: 1SJ24EC009</div>
+    </div>
+    <div class="affiliation">Department of Electronics and Communication Engineering</div>
+    <div class="affiliation">SJC Institute of Technology, Chickballapur, India</div>
+  </header>
+
+  <div class="columns">
+    <div class="abstract-block">
+      <span class="lead-label">Abstract—</span>Sharp bends on hill roads hide oncoming traffic, and a fixed signboard cannot say whether a vehicle is actually approaching. This paper presents the design of a warning prototype for a model blind curve. One ultrasonic sensor on each side measures the distance to an approaching vehicle, and an ESP32 microcontroller uses successive readings to estimate speed and arrival time at the bend. A compact Decision Tree, trained in Python and rewritten as C/C++ conditional statements, classifies the situation as Low or High risk. Two red light-emitting diodes (LEDs), one facing each approach, give the warning. Inference runs on the device without an internet connection. The paper describes the architecture, timing model, data preparation, fault handling and test plan. The work is at the design stage, so the outcomes given here are expected rather than measured.
+    </div>
+
+    <div class="keywords-block">
+      <span class="lead-label">Index Terms—</span>blind curve, collision warning, Decision Tree, ESP32, ultrasonic sensor, road safety, embedded machine learning.
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p class="no-indent">A blind curve is a bend where terrain, vegetation or structures cut off the line of sight between opposing drivers. On narrow hill roads, two vehicles that enter such a bend together may see each other too late to brake or give way. Horns, headlight flashing and convex mirrors are the usual aids [3]. Each depends on the driver noticing and interpreting a cue in time, and mirrors lose usefulness in mist or darkness [3].</p>
+    <p>Low-cost electronics offer an active alternative. A roadside unit can sense an approaching vehicle and signal the opposite side. Many published prototypes react to presence or distance alone [3], [4]. Presence is useful, but it does not show how soon two vehicles will meet. A slow vehicle far from the bend and a fast vehicle close to it may then produce the same warning, and frequent unnecessary warnings can teach drivers to ignore the lamp.</p>
+    <p>The proposed Smart Blind-Curve Collision Prevention System adds timing information to detection. Repeated distance readings from the sensor on each side give a speed estimate, from which the arrival time at the bend follows. A Decision Tree combines these quantities into a risk decision. The prototype is built on a cardboard road with toy vehicles and is intended for study, not for public-road use.</p>
+    <p>The main contributions of the work are as follows.</p>
+    <ul class="clean-list">
+      <li>A two-sensor layout that estimates approach direction, speed and arrival time with inexpensive parts.</li>
+      <li>A two-class risk classifier that executes on the ESP32 without cloud support.</li>
+      <li>A fail-aware warning policy and a test plan that counts missed detections and false alarms separately.</li>
+    </ul>
+    <p>Section II reviews related work. Section III states the problem and objectives. Sections IV and V describe the hardware and the method. Section VI gives the evaluation plan, Section VII the expected outcomes, and Section VIII concludes the paper.</p>
+
+    <h2>II. Literature Survey</h2>
+    <p class="no-indent">Four studies published in 2025 that address blind or hairpin curves are reviewed below.</p>
+
+    <h3>A. Solar-Powered Detection With Speed Threshold</h3>
+    <p class="no-indent">Javier et al. [1] built a solar-powered system using two ultrasonic sensors with Arduino Mega and Uno boards. The sensors were calibrated to respond to vehicles moving at 5 km/h or faster so that irrelevant movement would not raise an alert. The authors tested it with motorcycles and cars and reported that vehicles at or above the threshold were detected while slower ones were not. The work shows that speed information can reduce nuisance warnings. Its decision is a single fixed threshold, with no graded estimate of how two approaches interact.</p>
+
+    <h3>B. IoT-Based Staged Warning</h3>
+    <p class="no-indent">Garlapati et al. [2] proposed an Internet of Things design with ultrasonic sensors, an Arduino, LEDs, buzzers and an LCD. A vehicle on one side triggers an alert on the other, and the warning changes with the distance of the approaching vehicle. Solar panels with sun tracking supply power. The published abstract concentrates on architecture and components; it does not describe a learned risk model.</p>
+
+    <h3>C. Hairpin-Bend Alerting With Accident Notification</h3>
+    <p class="no-indent">Murugan et al. [3] used ultrasonic sensors and a NodeMCU (ESP8266) to watch a 10 m zone at hairpin bends. Red and green LEDs indicate occupied or clear conditions, and a tilt sensor triggers an emergency message after a crash. Their future scope identifies artificial intelligence and machine learning as a possible extension, which is one motivation for the present work.</p>
+
+    <h3>D. Minimal Arduino Warning Unit</h3>
+    <p class="no-indent">Pardeshi et al. [4] connected two HC-SR04 ultrasonic sensors to an Arduino Uno. An object closer than a preset distance, typically 100 cm in their model, turns on a red LED; otherwise a green LED stays lit. They reported a response of about 200 ms in simulated trials. The design is simple and affordable, but it does not estimate speed or arrival time.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE I<br />Comparison of Surveyed Work</div>
+      <table>
+        <thead>
+          <tr><th>Work</th><th>Sensing</th><th>Decision basis</th><th>Gap addressed here</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>[1]</td><td>Ultrasonic</td><td>Speed threshold</td><td>No graded risk</td></tr>
+          <tr><td>[2]</td><td>Ultrasonic</td><td>Distance stages</td><td>No learned model</td></tr>
+          <tr><td>[3]</td><td>Ultrasonic, tilt</td><td>Presence</td><td>No arrival time</td></tr>
+          <tr><td>[4]</td><td>Ultrasonic</td><td>Distance limit</td><td>No speed estimate</td></tr>
+          <tr><td>Proposed</td><td>Two ultrasonic</td><td>Decision Tree on timing</td><td>Prototype only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>E. Research Gap</h3>
+    <p class="no-indent">Related efforts have also explored a sensor-equipped convex mirror with LoRa links [5], fog and landslide alerts for deep curves [6], and radar–ultrasonic fusion with GSM and solar power [7]. These add communication range or environmental awareness. Separately, tree-based learning has been applied to vehicle collision problems, for example damage prediction from simulated data [8]. Among the works reviewed here, none runs a small trained classifier on timing features from both approaches of a curve. The proposed design targets that combination. This observation is limited to the sources examined and is not a claim about all published research.</p>
+
+    <h2>III. Problem Statement and Objectives</h2>
+    <p class="no-indent">Drivers at a blind curve cannot see traffic on the far side. A fixed sign gives no live information, and a simple object detector does not indicate how quickly the object is closing. The system must therefore sense both approaches, estimate arrival timing and warn when the timing is unsafe.</p>
+    <p>The objectives are to detect model vehicles on both approaches with ultrasonic sensors; to estimate speed and arrival time with an ESP32; to train a small Decision Tree that classifies risk; to present High risk through the red LEDs; and to warn before the vehicles reach the bend.</p>
+
+    <h2>IV. System Architecture</h2>
+    <p class="no-indent">Fig. 1 shows the arrangement. Sensor A watches one approach and sensor B the other, each aimed along its lane toward oncoming vehicles. The ESP32 triggers the sensors alternately to limit acoustic interference, derives the features, evaluates the tree and drives one red warning LED on each side.</p>
+
+    <figure>
+      <svg viewBox="0 0 560 220" width="100%" height="145" role="img" aria-label="Block diagram of the proposed system">
+        <rect x="12" y="16" width="142" height="54" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="83" y="39" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">Ultrasonic</text>
+        <text x="83" y="56" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">sensor A</text>
+
+        <rect x="12" y="128" width="142" height="54" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="83" y="151" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">Ultrasonic</text>
+        <text x="83" y="168" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">sensor B</text>
+
+        <rect x="200" y="36" width="160" height="114" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="280" y="58" text-anchor="middle" font-size="14" font-weight="700" font-family="Times New Roman, serif">ESP32</text>
+        <text x="280" y="92" text-anchor="middle" font-size="12" font-family="Times New Roman, serif">Timing</text>
+        <text x="280" y="110" text-anchor="middle" font-size="12" font-family="Times New Roman, serif">Features</text>
+        <text x="280" y="128" text-anchor="middle" font-size="12" font-family="Times New Roman, serif">Decision Tree</text>
+
+        <rect x="215" y="175" width="130" height="34" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="280" y="196" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">USB 5 V</text>
+
+        <rect x="406" y="16" width="142" height="54" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="477" y="48" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">Red LED A</text>
+
+        <rect x="406" y="128" width="142" height="54" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <text x="477" y="160" text-anchor="middle" font-size="13" font-family="Times New Roman, serif">Red LED B</text>
+
+        <line x1="154" y1="43" x2="200" y2="75" stroke="#000" stroke-width="1.6" />
+        <line x1="154" y1="155" x2="200" y2="118" stroke="#000" stroke-width="1.6" />
+        <line x1="280" y1="175" x2="280" y2="150" stroke="#000" stroke-width="1.6" />
+        <line x1="360" y1="75" x2="406" y2="43" stroke="#000" stroke-width="1.6" />
+        <line x1="360" y1="118" x2="406" y2="155" stroke="#000" stroke-width="1.6" />
+      </svg>
+      <figcaption>Fig. 1. Block diagram of the proposed system.</figcaption>
+    </figure>
+
+    <h3>A. Hardware</h3>
+    <div class="table-wrap">
+      <div class="table-caption">TABLE II<br />Hardware Components</div>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Qty.</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ESP32 development board</td><td>1</td><td>Timing, inference, control</td></tr>
+          <tr><td>Ultrasonic sensor (HC-SR04 type)</td><td>2</td><td>Distance on each side</td></tr>
+          <tr><td>Red LEDs with series resistors</td><td>2</td><td>One warning per side</td></tr>
+          <tr><td>Voltage-divider resistors</td><td>2 pairs</td><td>Echo level reduction</td></tr>
+          <tr><td>Breadboard, jumper wires</td><td>1 set</td><td>Interconnection</td></tr>
+          <tr><td>USB cable and 5 V source</td><td>1</td><td>Power</td></tr>
+          <tr><td>Cardboard road and mounts</td><td>1 set</td><td>Test model</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="no-indent">The ESP32 board takes 5 V over USB, and HC-SR04 type sensors are also supplied with 5 V. Their echo output is then close to 5 V, whereas ESP32 inputs operate at 3.3 V logic. A resistive divider or level shifter is therefore placed on each echo line. The sensors are mounted at equal height and angled so that each sees only its own approach.</p>
+    <p>A suggested pin allocation is listed in Table III. It should be checked against the pinout of the board actually used.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE III<br />Suggested Pin Allocation</div>
+      <table>
+        <thead>
+          <tr><th>Signal</th><th>GPIO</th><th>Direction</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Trigger A, Trigger B</td><td>25, 26</td><td>Output</td></tr>
+          <tr><td>Echo A, Echo B (divided)</td><td>32, 33</td><td>Input</td></tr>
+          <tr><td>Warning LED A, LED B</td><td>18, 19</td><td>Output</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Software</h3>
+    <p class="no-indent">Firmware is written in Embedded C/C++ with the Arduino IDE. Training uses Python with pandas and scikit-learn on a laptop. Circuit and block diagrams may be drawn with Fritzing, Tinkercad or diagrams.net.</p>
+
+    <h2>V. Methodology</h2>
+    <h3>A. Distance, Speed and Arrival Time</h3>
+    <p class="no-indent">Each sensor emits an ultrasonic pulse and times the echo. With the echo duration t<sub>e</sub> and the speed of sound c, about 0.034 cm per microsecond at room temperature, the distance is</p>
+    <div class="eq"><span class="eq-formula">d = c t<sub>e</sub> / 2</span><span class="eq-num">(1)</span></div>
+    <p class="no-indent">For two accepted readings d<sub>1</sub> at time t<sub>1</sub> and d<sub>2</sub> at the later time t<sub>2</sub>, the approach speed is</p>
+    <div class="eq"><span class="eq-formula">v = (d<sub>1</sub> &minus; d<sub>2</sub>) / (t<sub>2</sub> &minus; t<sub>1</sub>)</span><span class="eq-num">(2)</span></div>
+    <p class="no-indent">If L is the distance from the sensor to the conflict point in the bend and speed stays constant, the predicted arrival time is</p>
+    <div class="eq"><span class="eq-formula">T = (d<sub>2</sub> + L) / v</span><span class="eq-num">(3)</span></div>
+    <p class="no-indent">When both approaches are occupied, their separation in arrival time is</p>
+    <div class="eq"><span class="eq-formula">&Delta;T = | T<sub>A</sub> &minus; T<sub>B</sub> |</span><span class="eq-num">(4)</span></div>
+    <p>A positive v means the distance is shrinking and the vehicle is approaching; a negative v indicates a departing vehicle. Several readings are median-filtered before use, because a single stray echo can distort the speed. After a vehicle leaves the sensing zone, its record is held until the predicted arrival time and a safety margin have passed.</p>
+
+    <h3>B. Feature Set and Labelling</h3>
+    <p class="no-indent">Each trial record holds the two speeds, the two predicted arrival times, &Delta;T and a flag for each occupied approach. Missing values for an empty approach are replaced by a fixed large arrival time and zero speed, applied identically in training and in firmware. Labels follow the guideline in Table IV. The terms “short” and “long” will be converted to numeric limits after the model road has been measured.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE IV<br />Proposed Risk Labelling Guideline</div>
+      <table>
+        <thead>
+          <tr><th>Observed condition</th><th>Label</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One or no approach occupied</td><td>Low</td><td>Red LEDs off</td></tr>
+          <tr><td>Both occupied, long &Delta;T</td><td>Low</td><td>Red LEDs off</td></tr>
+          <tr><td>Both occupied, short &Delta;T</td><td>High</td><td>Both red LEDs on</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="no-indent">Labels should be assigned from what actually happens in each run, for instance by reviewing a video of whether the vehicles met in the bend zone. If labels are generated only by applying fixed limits to the same features, the tree will merely relearn those limits and its test score will overstate its value.</p>
+
+    <h3>C. Decision Tree Training</h3>
+    <p class="no-indent">A Decision Tree splits the data by successive threshold tests until each leaf is assigned a class. It suits this application because the rules are readable and need very little memory. Candidate splits are scored with the Gini impurity</p>
+    <div class="eq"><span class="eq-formula">G = 1 &minus; &Sigma; p<sub>k</sub><sup>2</sup></span><span class="eq-num">(5)</span></div>
+    <p class="no-indent">where p<sub>k</sub> is the fraction of samples of class k in a node. Tree depth is restricted, initially to between three and five levels, to limit overfitting. Data are divided into training and test sets with class proportions preserved. Cross-validation on the training portion selects the depth and minimum leaf size. Repeated runs with the same placement and speed are kept in the same partition so that near-duplicates do not leak into testing.</p>
+
+    <h3>D. Deployment on the ESP32</h3>
+    <p class="no-indent">The fitted tree is exported by translating every split into a nested if/else statement. The conversion is verified by passing the same test vectors to the Python model and to the firmware and comparing outputs. Any mismatch points to a transcription, unit or rounding error. Because only a few comparisons are needed per decision, inference is expected to add negligible delay.</p>
+
+    <h3>E. Operating Sequence</h3>
+    <p class="no-indent">In each firmware cycle, the two sensors are fired in turn with a short gap so that one echo is not mistaken for the other. A timeout marks readings with no echo, and non-blocking timing keeps both sides serviced while warnings are active.</p>
+
+    <h3>F. Fault Handling</h3>
+    <p class="no-indent">A warning system can mislead if it fails silently. The firmware flags repeated echo timeouts, readings outside the usable range and a value that stays implausibly fixed. An empty road may also give no echo, so a reference surface within range at the far side of each lane can help distinguish an empty lane from a dead sensor. A detected fault blinks both LEDs. A stopped vehicle is treated as occupying its approach. These checks cannot reveal every failure, and unlit LEDs must never be read as proof that the road is clear.</p>
+
+    <h2>VI. Evaluation Plan</h2>
+    <p class="no-indent">Testing is performed on the model road with single vehicles, opposing pairs, staggered arrivals, different speeds, stopped vehicles and deliberately disconnected sensors. Vehicle shape and sensor angle are varied because both influence ultrasonic echoes. Ground-truth speed and meeting condition are obtained from video or a stopwatch.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE V<br />Planned Test Scenarios</div>
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th>Expected response</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>No vehicle</td><td>No alert</td></tr>
+          <tr><td>Single vehicle on A or B</td><td>Low</td></tr>
+          <tr><td>Opposing pair, well staggered</td><td>Low</td></tr>
+          <tr><td>Opposing pair, near together</td><td>High, red LEDs on</td></tr>
+          <tr><td>Vehicle leaving the bend</td><td>Ignored</td></tr>
+          <tr><td>Stopped vehicle, other approaching</td><td>High</td></tr>
+          <tr><td>Sensor disconnected</td><td>Both LEDs blink</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="no-indent">Each scenario is repeated several times with varied speeds. The number of trials per class is reported along with the results, and classes are kept reasonably balanced so that a high overall accuracy cannot hide poor recognition of the High class.</p>
+    <p>Detection performance is described by the detection rate, the number of missed vehicles and the number of false triggers. Speed estimates are compared with reference values using the mean absolute error. The classifier is judged on unseen runs with a confusion matrix, accuracy, and per-class precision and recall:</p>
+    <div class="eq"><span class="eq-formula">Precision = TP / (TP + FP)</span><span class="eq-num">(6)</span></div>
+    <div class="eq"><span class="eq-formula">Recall = TP / (TP + FN)</span><span class="eq-num">(7)</span></div>
+    <p class="no-indent">Here TP, FP and FN denote true positives, false positives and false negatives. Recall of the High class receives the greatest weight, because an unannounced dangerous case is more serious than an extra warning. The delay from the deciding reading to the lamp is also recorded. The tree is compared with a plain fixed-threshold rule on &Delta;T; the learned model is justified only if it performs at least as well.</p>
+
+    <h2>VII. Expected Outcomes</h2>
+    <p class="no-indent">The following results are anticipated. They are targets to be verified, not measurements.</p>
+    <ul class="clean-list">
+      <li>Reliable detection of model vehicles on both approaches, with the red LEDs responding as listed in Table V.</li>
+      <li>Speed and arrival-time estimates close enough to reference values to separate near-simultaneous from well-separated arrivals.</li>
+      <li>A Low or High risk indication produced on the ESP32 without internet access.</li>
+      <li>Fewer unnecessary High alerts than a presence-only rule, subject to confirmation by comparison trials.</li>
+      <li>A documented record of missed detections, false alarms, classification performance and operating limits.</li>
+    </ul>
+    <p>Success will be judged by whether the prototype behaves as listed in Table V, whether the firmware reproduces the decisions of the Python model on identical inputs, and whether the warning appears before either vehicle reaches the conflict point. Numerical accuracy figures will be added only after testing.</p>
+
+    <h3>A. Advantages and Limitations</h3>
+    <p class="no-indent">The design is inexpensive, runs locally and can be extended with more sensors or better models. Its limits are equally important. Short-range hobby ultrasonic modules suit a tabletop model, not highway distances. Speed is assumed constant after the last accepted reading. One sensor per side cannot separate closely spaced vehicles. Results from toy vehicles do not establish safety on real roads.</p>
+
+    <h2>VIII. Conclusion and Future Work</h2>
+    <p class="no-indent">This paper presented the design of a low-cost warning prototype for blind curves that joins two ultrasonic sensors, an ESP32 and a compact Decision Tree. By reasoning about when vehicles will reach the bend, and not only whether they are present, it aims to give a more informative warning. The next steps are to build the circuit, collect and label trials, train and port the model, and report measured results. Later versions may add wireless links between roadside units, visibility sensing for fog, weather-resistant long-range sensors, solar power and larger field datasets.</p>
+
+    <h2>Acknowledgment</h2>
+    <p class="no-indent">The authors thank Dr. Manjunatha Sidappa, Associate Professor, Department of ECE, SJCIT, for guidance on this project.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <ol>
+        <li>A. A. J. Javier, H. D. Habib, M. G. U. Umpa, G. F. P. Palencia, and J. Hora, “Solar-powered blind curve road safety system with over-speeding detection,” in <em>Proc. Int. Conf. E-Mobility</em>, vol. 2, LNEE vol. 1439. Singapore: Springer, 2025, pp. 157–171, doi: 10.1007/978-981-96-8093-1_13.</li>
+        <li>V. D. Garlapati, V. G. C. Reddy, N. N. Sree, G. S. M. Sriram, and A. S. Prasad, “Enhancing road safety with proactive warning systems at blind curves using IoT,” <em>AIP Conf. Proc.</em>, vol. 3237, 060014, 2025, doi: 10.1063/5.0247090.</li>
+        <li>K. Murugan, S. S. Farveen, R. Saraswathy, and J. Hemamalini, “Vehicle collision avoidance at hairpin curves using ultrasonic sensor,” <em>Int. J. Res. Appl. Sci. Eng. Technol.</em>, vol. 13, no. 4, 2025, doi: 10.22214/ijraset.2025.70093.</li>
+        <li>S. J. Pardeshi, A. S. Magar, and B. U. Dhaware, “Accident prevention at turning points using Arduino Uno with ultrasonic sensors and LED indicators,” <em>Int. J. Innov. Res. Technol.</em>, vol. 12, no. 1, pp. 1367–1370, Jun. 2025.</li>
+        <li>R. Mawande, S. Bopte, H. Pakdhane, A. Dhumane, and N. C. Band, “Design and development of smart convex mirror to prevent accident on blind spots,” <em>Int. J. Res. Appl. Sci. Eng. Technol.</em>, vol. 13, no. 4, 2025, doi: 10.22214/ijraset.2025.69619.</li>
+        <li>Subhash G, Akshay L, Chinmay C, Shivalingaiah K L, and Siddaraju N, “Pre-crash system including landslide and fog alert for vehicles at deep curves,” <em>Int. J. Res. Trends Innov.</em>, vol. 10, no. 11, Nov. 2025.</li>
+        <li>S. B. Koli, M. N. Dange, S. S. Sawant, S. J. Yadav, and S. N. Jamdade, “IoT-enabled smart blind curve collision avoidance system using hybrid sensor fusion and solar energy for mountain roads,” <em>Int. J. Sci. Strateg. Manag. Technol.</em>, vol. 2, no. 6, 2026, doi: 10.55041/ijsmt.v2i6.078.</li>
+        <li>S. Liu, C. Liu, X. An, X. Liu, and L. Hao, “Intelligent damage prediction during vehicle collisions based on simulation datasets,” <em>Inventions</em>, vol. 10, no. 3, p. 40, 2025, doi: 10.3390/inventions10030040.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

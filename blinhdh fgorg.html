@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Blind-Curve Collision Prevention System | Project Page</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --text: #182230;
+      --muted: #526173;
+      --accent: #1d4ed8;
+      --accent-soft: #e8effd;
+      --danger: #dc2626;
+      --border: #dde5ef;
+      --shadow: 0 10px 30px rgba(24, 34, 48, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(180deg, #eef3fa 0%, var(--bg) 260px);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 2.25rem 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+      line-height: 1.3;
+      font-weight: 750;
+      color: #0f172a;
+      margin-bottom: 0.85rem;
+    }
+
+    .affiliation {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .keyword {
+      font-size: 0.82rem;
+      background: var(--surface-alt);
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.85rem 2.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.1em;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    p {
+      color: #2c3849;
+      font-size: 0.99rem;
+    }
+
+    p + p {
+      margin-top: 0.85rem;
+    }
+
+    .bio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .bio-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .bio-role {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.2rem;
+    }
+
+    .member {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .member-name {
+      font-weight: 650;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .member-usn {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .highlight-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .highlight-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .diagram-wrap {
+      margin-top: 1.15rem;
+      background: #fafcff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      .card {
+        padding: 1.4rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Research &amp; Prototype Design</span>
+      <h1>Smart Blind-Curve Collision Prevention System Using Ultrasonic Sensors, ESP32 and a Decision Tree</h1>
+      <p class="affiliation">
+        Department of Electronics and Communication Engineering &bull; SJC Institute of Technology, Chickballapur, India
+      </p>
+      <div class="keywords" aria-label="Index Terms">
+        <span class="keyword">Blind Curve</span>
+        <span class="keyword">Collision Warning</span>
+        <span class="keyword">Decision Tree</span>
+        <span class="keyword">ESP32</span>
+        <span class="keyword">Ultrasonic Sensor</span>
+        <span class="keyword">Road Safety</span>
+        <span class="keyword">Embedded Machine Learning</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          On narrow hill roads, tight bends block a driver's view of whatever is coming around the corner, and a painted warning sign stays the same whether the lane ahead is empty or about to be shared. Here we lay out a warning prototype meant for a tabletop blind-curve setup. One ultrasonic sensor on each approach tracks an incoming vehicle's distance over time, while an ESP32 microcontroller turns consecutive readings into speed and estimated time to reach the turn.
+        </p>
+        <p>
+          Rather than relying on a single cutoff, we train a small Decision Tree in Python, convert its splits into plain C/C++ if/else logic, and sort each encounter into Low or High risk. Two red light-emitting diodes (LEDs), one pointing down each lane, light up when the risk is High. Everything executes locally on the board with no Wi-Fi or cloud link needed. Along with the circuit layout and arrival-timing math, we cover how trials will be labelled, how sensor faults are caught, and how the rig will be tested. Because hardware trials have not been run yet, the outcomes discussed later represent design targets rather than measured figures.
+        </p>
+      </section>
+
+      <section class="card" id="bio">
+        <h2>Author &amp; Team Bio</h2>
+        <div class="bio-header">
+          <span class="bio-name">Chiranthana C. &amp; Project Team</span>
+          <span class="bio-role">B.E. Electronics &amp; Communication Engineering, SJCIT</span>
+        </div>
+        <p>
+          I am Chiranthana C. (USN: 1SJ24EC031), an Electronics and Communication Engineering student at SJC Institute of Technology, Chickballapur, India. Together with my project teammates—Dhanya Reddy, DivyaShree V., and Aliya Tabassum—and under the guidance of Dr. Manjunatha Sidappa (Associate Professor, Department of ECE, SJCIT), we are designing an offline, low-cost embedded warning prototype for blind curves that pairs ultrasonic timing estimation with lightweight on-device Decision Tree inference on an ESP32.
+        </p>
+
+        <div class="team-grid">
+          <div class="member">
+            <div class="member-name">Chiranthana C.</div>
+            <div class="member-usn">USN: 1SJ24EC031</div>
+          </div>
+          <div class="member">
+            <div class="member-name">Dhanya Reddy</div>
+            <div class="member-usn">USN: 1SJ24EC040</div>
+          </div>
+          <div class="member">
+            <div class="member-name">DivyaShree V.</div>
+            <div class="member-usn">USN: 1SJ24EC043</div>
+          </div>
+          <div class="member">
+            <div class="member-name">Aliya Tabassum</div>
+            <div class="member-usn">USN: 1SJ24EC009</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="overview">
+        <h2>System Snapshot</h2>
+        <div class="highlights">
+          <div class="highlight-item">
+            <div class="highlight-title">Dual-Approach Sensing</div>
+            <div class="highlight-desc">Alternating HC-SR04 ultrasonic sensors monitor both lanes while avoiding acoustic cross-talk.</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">Arrival-Time Features</div>
+            <div class="highlight-desc">Median-filtered readings yield vehicle speed, predicted bend arrival time, and arrival gap (&Delta;T).</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">Offline Edge Inference</div>
+            <div class="highlight-desc">A depth-limited Python Decision Tree runs directly on the ESP32 as C/C++ if/else rules.</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title">Fault-Aware Signalling</div>
+            <div class="highlight-desc">Repeated timeouts, frozen values, or out-of-range echoes trigger a dual-LED fault blink.</div>
+          </div>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 640 210" width="100%" height="185" role="img" aria-label="Block diagram of the proposed blind-curve warning system">
+            <rect x="20" y="22" width="155" height="54" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+            <text x="97" y="45" text-anchor="middle" font-size="13" font-family="Segoe UI, sans-serif" fill="#0f172a">Ultrasonic Sensor A</text>
+            <text x="97" y="63" text-anchor="middle" font-size="11" font-family="Segoe UI, sans-serif" fill="#64748b">Approach A (5V / 3.3V div.)</text>
+
+            <rect x="20" y="132" width="155" height="54" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+            <text x="97" y="155" text-anchor="middle" font-size="13" font-family="Segoe UI, sans-serif" fill="#0f172a">Ultrasonic Sensor B</text>
+            <text x="97" y="173" text-anchor="middle" font-size="11" font-family="Segoe UI, sans-serif" fill="#64748b">Approach B (5V / 3.3V div.)</text>
+
+            <rect x="235" y="34" width="170" height="106" rx="10" fill="#e8effd" stroke="#1d4ed8" stroke-width="2" />
+            <text x="320" y="64" text-anchor="middle" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif" fill="#0f172a">ESP32</text>
+            <text x="320" y="88" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#1e293b">Timing &amp; Speed</text>
+            <text x="320" y="106" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#1e293b">Arrival Features</text>
+            <text x="320" y="124" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#1e293b">Decision Tree</text>
+
+            <rect x="260" y="164" width="120" height="34" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+            <text x="320" y="186" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#0f172a">USB 5 V Power</text>
+
+            <rect x="465" y="22" width="155" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="542" y="54" text-anchor="middle" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif" fill="#991b1b">Red LED A</text>
+
+            <rect x="465" y="132" width="155" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="542" y="164" text-anchor="middle" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif" fill="#991b1b">Red LED B</text>
+
+            <line x1="175" y1="49" x2="235" y2="75" stroke="#1e293b" stroke-width="2" />
+            <line x1="175" y1="159" x2="235" y2="112" stroke="#1e293b" stroke-width="2" />
+            <line x1="320" y1="164" x2="320" y2="140" stroke="#475569" stroke-width="2" />
+            <line x1="405" y1="75" x2="465" y2="49" stroke="#dc2626" stroke-width="2" />
+            <line x1="405" y1="112" x2="465" y2="159" stroke="#dc2626" stroke-width="2" />
+          </svg>
+          <div class="diagram-caption">System block diagram: two ultrasonic inputs, ESP32 timing &amp; Decision Tree inference, and dual warning LEDs.</div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Guided by Dr. Manjunatha Sidappa, Associate Professor, Department of ECE, SJCIT &bull; Prototype Design Stage
+    </footer>
+  </main>
+</body>
+</html>
